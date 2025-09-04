@@ -6,7 +6,7 @@ This repository contains a complete Docker setup for [FreeScout](https://freesco
 
 1. **Clone this repository:**
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/panda-zw/freescout-docker.git
    cd freescout-docker
    ```
 
