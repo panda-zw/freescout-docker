@@ -35,3 +35,7 @@ Thumbs.db
 /resources/lang/module.*
 .phpunit.result.cache
 /.phpunit.cache
+/data
+/data/*
+/logs
+/logs/*
