@@ -1,0 +1,61 @@
+
+services:
+  freescout-db:
+    image: mariadb:10.11
+    container_name: freescout-db
+    restart: unless-stopped
+    volumes:
+      - ./data/mariadb:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpassword
+      - MYSQL_DATABASE=freescout
+      - MYSQL_USER=freescout
+      - MYSQL_PASSWORD=freescoutpassword
+    networks:
+      - freescout-network
+
+  freescout-app:
+    image: tiredofit/freescout:latest
+    container_name: freescout-app
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./data/freescout:/data
+      - ./logs:/www/logs
+    environment:
+      # Database Configuration
+      - DB_TYPE=mysql
+      - DB_HOST=freescout-db
+      - DB_PORT=3306
+      - DB_NAME=freescout
+      - DB_USER=freescout
+      - DB_PASS=freescoutpassword
+      
+      # Admin User Configuration
+      - ADMIN_EMAIL=admin@example.com
+      - ADMIN_PASS=adminpassword123
+      - ADMIN_FIRST_NAME=Admin
+      - ADMIN_LAST_NAME=User
+      
+      # Application Configuration
+      - APPLICATION_NAME=FreeScout Help Desk
+      - SITE_URL=http://localhost:8080
+      - SETUP_TYPE=AUTO
+      - ENABLE_AUTO_UPDATE=TRUE
+      
+      # Display configuration
+      - DISPLAY_ERRORS=FALSE
+      
+    depends_on:
+      - freescout-db
+    networks:
+      - freescout-network
+
+networks:
+  freescout-network:
+    driver: bridge
+
+volumes:
+  mariadb-data:
+  freescout-data:
